@@ -267,3 +267,74 @@ graph TB
 
     end
 ```
+
+***
+
+## Benchmark Results
+
+### System Specifications
+- **CPU**: Intel(R) Core(TM) i7-14650HX
+- **Cores**: 24
+- **Memory**: 15Gi
+- **Cache**: L1: 640 KiB (16 instances) | L2: 24 MiB (10 instances) | L3: 30 MiB (1 instance)
+- **Test Date**: 2025-10-28
+- **Iterations**: 3 | **Warmup Runs**: 1
+
+### Single-Threaded Performance (Millions of ops/sec)
+
+| Scenario | Buffer Size | Operations | Performance (M ops/sec) |
+|----------|-------------|------------|--------------------------|
+| Standard | 1K | 500K | **956.23** |
+| Standard | 64K | 1M | **784.19** |
+| Standard | 256K | 2M | **839.08** |
+| Burst Mode | 1K | 1M | **805.64** |
+| Latency Sensitive | 256K | 100K | **629.95** |
+
+**Best Single-Threaded: 956.23 M ops/sec** ✓
+
+### Multi-Threaded Performance (2P/2C) - Millions of ops/sec
+
+| Scenario | Buffer Size | Operations | Performance (M ops/sec) |
+|----------|-------------|------------|--------------------------|
+| Standard | 1K | 100K | **9.95** |
+| Standard | 64K | 500K | **17.33** |
+| Standard | 256K | 1M | **16.79** |
+| Latency Sensitive | 256K | 100K | **14.88** |
+
+### Multi-Threaded Performance (4P/4C) - Millions of ops/sec
+
+| Scenario | Buffer Size | Operations | Performance (M ops/sec) |
+|----------|-------------|------------|--------------------------|
+| Standard | 1K | 100K | **FAILED** |
+| Standard | 64K | 500K | **15.50** |
+| Standard | 256K | 1M | **15.80** |
+| Burst Mode | 1K | 500K | **FAILED** |
+
+### Multi-Threaded Performance (8P/8C) - Millions of ops/sec
+
+| Scenario | Buffer Size | Operations | Performance (M ops/sec) |
+|----------|-------------|------------|--------------------------|
+| Standard | 1K | 100K | **10.81** |
+| Standard | 64K | 500K | **14.26** |
+| Standard | 256K | 1M | **14.22** |
+
+### Extreme Contention (16P/16C) - Millions of ops/sec
+
+| Scenario | Buffer Size | Operations | Performance (M ops/sec) |
+|----------|-------------|------------|--------------------------|
+| High Contention | 1K | 50K | **12.45** |
+| High Contention | 64K | 100K | **8.82** |
+
+### Asymmetric Load Patterns - Millions of ops/sec
+
+| Scenario | Buffer Size | Operations | Performance (M ops/sec) |
+|----------|-------------|------------|--------------------------|
+| 1 Producer / 4 Consumers | 64K | 500K | **FAILED** |
+| 4 Producers / 1 Consumer | 64K | 500K | **20.21** |
+| 8 Producers / 2 Consumers | 64K | 500K | **18.02** |
+
+### Summary
+- **Total Tests**: 21
+- **Best Single-Threaded Performance**: 956.23 M ops/sec
+- **Best Multi-Threaded Performance**: 17.33 M ops/sec (2P/2C configuration)
+- **Single-threaded is ~55x faster** than best multi-threaded, reflecting the overhead of thread synchronization and coordination
